@@ -101,30 +101,39 @@ def part2():
             node = parents[node]
         distances_to_points.append(distance)
 
-    print(distances_to_points)
-
     perimiter_1 = set()
     for x in range(
         coords_1[0] - distances_to_points[0], coords_1[0] + distances_to_points[0] + 1
     ):
-        y1 = distances_to_points[0] + coords_1[0] + coords_1[1] - x
-        y2 = x - coords_1[0] + coords_1[1] - distances_to_points[0]
-        perimiter_1.add((x, y1))
-        perimiter_1.add((x, y2))
+        for y in range(
+            coords_1[1] - distances_to_points[0],
+            coords_1[1] + distances_to_points[0] + 1,
+        ):
+            if abs(x - coords_1[0]) + abs(y - coords_1[1]) == distances_to_points[0]:
+                perimiter_1.add((x, y))
 
     perimiter_2 = set()
     for x in range(
         coords_2[0] - distances_to_points[1], coords_2[0] + distances_to_points[1] + 1
     ):
-        y1 = distances_to_points[1] + coords_2[0] + coords_2[1] - x
-        y2 = x - coords_2[0] + coords_2[1] - distances_to_points[1]
-        perimiter_2.add((x, y1))
-        perimiter_2.add((x, y2))
+        for y in range(
+            coords_2[1] - distances_to_points[1],
+            coords_2[1] + distances_to_points[1] + 1,
+        ):
+            if abs(x - coords_2[0]) + abs(y - coords_2[1]) == distances_to_points[1]:
+                perimiter_2.add((x, y))
 
-    intersection = perimiter_1.intersection(perimiter_2)
+    perimiter_3 = set()
+    for x in range(
+        coords_3[0] - distances_to_points[2], coords_3[0] + distances_to_points[2] + 1
+    ):
+        for y in range(
+            coords_3[1] - distances_to_points[2],
+            coords_3[1] + distances_to_points[2] + 1,
+        ):
+            if abs(x - coords_3[0]) + abs(y - coords_3[1]) == distances_to_points[2]:
+                perimiter_3.add((x, y))
 
-    for px, py in intersection:
-        if abs(px - coords_3[0]) + abs(py - coords_3[1]) == distances_to_points[2]:
-            return f"{px},{py}"
+    intersection = perimiter_1.intersection(perimiter_2.intersection(perimiter_3))
 
-    return 0
+    return f"any of {intersection}"
