@@ -5,6 +5,7 @@ import day2
 import day3
 import day4
 import day5
+import day6
 
 now = time.time()
 
@@ -41,4 +42,11 @@ print(f"day 5 part 1 = {day5_1} time: {time.time() - now}")
 now = time.time()
 day5_2 = day5.part2()
 print(f"day 5 part 2 = {day5_2} time: {time.time() - now}")
+now = time.time()
+
+day6_1 = day6.part1()
+print(f"day 6 part 1 = {day6_1} time: {time.time() - now}")
+now = time.time()
+day6_2 = day6.part2()
+print(f"day 6 part 2 = {day6_2} time: {time.time() - now}")
 now = time.time()
