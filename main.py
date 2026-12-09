@@ -8,6 +8,7 @@ import day5
 import day6
 import day7
 import day8
+import day9
 
 now = time.time()
 
@@ -65,4 +66,11 @@ print(f"day 8 part 1 = {day8_1} time: {time.time() - now}")
 now = time.time()
 day8_2 = day8.part2()
 print(f"day 8 part 2 = {day8_2} time: {time.time() - now}")
+now = time.time()
+
+day9_1 = day9.part1()
+print(f"day 9 part 1 = {day9_1} time: {time.time() - now}")
+now = time.time()
+day9_2 = day9.part2()
+print(f"day 9 part 2 = {day9_2} time: {time.time() - now}")
 now = time.time()
