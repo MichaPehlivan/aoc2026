@@ -40,6 +40,16 @@ def part1():
     return acc
 
 
+def merge(ranges):
+    merged = []
+    for low, high in ranges:
+        if merged and merged[-1][1] == low - 1:
+            merged[-1] = (merged[-1][0], high)
+        else:
+            merged.append((low, high))
+    return merged
+
+
 def part2():
     instructions = []
     with open("inputs/day11.txt", "r") as file:
@@ -70,10 +80,10 @@ def part2():
     instructions.reverse()
 
     ranges = [(2026, 2026)]
-    i = 1
-    for (instruction, inum), conditional in instructions:
-        print(i)
-        i += 1
+    for (
+        instruction,
+        inum,
+    ), conditional in instructions:
         new_ranges = []
         for low, high in ranges:
             if conditional == None:
@@ -110,10 +120,6 @@ def part2():
                         new_ranges.append(
                             (inum - high, min(inum - low, conditional[1] - 1))
                         )
-        ranges = new_ranges
+        ranges = merge(sorted(new_ranges))
 
-    correct_nums = 0
-    for low, high in ranges:
-        correct_nums += high - low + 1
-
-    return correct_nums
+    return sum([high - low + 1 for low, high in ranges])
