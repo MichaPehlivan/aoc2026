@@ -69,7 +69,51 @@ def part2():
 
     instructions.reverse()
 
-    accs = []
+    ranges = [(2026, 2026)]
+    i = 1
     for (instruction, inum), conditional in instructions:
-        pass
-    return 0
+        print(i)
+        i += 1
+        new_ranges = []
+        for low, high in ranges:
+            if conditional == None:
+                new_low = low - inum if instruction == "+" else inum - high
+                new_high = high - inum if instruction == "+" else inum - low
+                new_ranges.append((new_low, new_high))
+            elif conditional[0] == ">":
+                if instruction == "+":
+                    if low <= conditional[1]:
+                        new_ranges.append((low, min(high, conditional[1])))
+                    if high - inum > conditional[1]:
+                        new_ranges.append(
+                            (max(low - inum, conditional[1] + 1), high - inum)
+                        )
+                else:
+                    if low <= conditional[1]:
+                        new_ranges.append((low, min(high, conditional[1])))
+                    if inum - low > conditional[1]:
+                        new_ranges.append(
+                            (max(inum - high, conditional[1] + 1), inum - low)
+                        )
+            else:
+                if instruction == "+":
+                    if high >= conditional[1]:
+                        new_ranges.append((max(low, conditional[1]), high))
+                    if low - inum < conditional[1]:
+                        new_ranges.append(
+                            (low - inum, min(high - inum, conditional[1] - 1))
+                        )
+                else:
+                    if high >= conditional[1]:
+                        new_ranges.append((max(low, conditional[1]), high))
+                    if inum - high < conditional[1]:
+                        new_ranges.append(
+                            (inum - high, min(inum - low, conditional[1] - 1))
+                        )
+        ranges = new_ranges
+
+    correct_nums = 0
+    for low, high in ranges:
+        correct_nums += high - low + 1
+
+    return correct_nums
